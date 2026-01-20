@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE DINING | Premium Restoran</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--Navbar-->
+    <header class="header">
+        <a href="#" class="logo">LUXE DINING</a>
+        <nav class="nav-links">
+            <a href="index.html">Bosh sahifa</a>
+            <a href="#about">Biz haqimizda</a>
+            <a href="#gallery">Galereya</a>
+            <a href="#contact">Aloqa</a>
+            <a href="menu.html">Menyu</a>
+            <a href="book.html">Bron qilish</a>
+            <a href="admin-login.html">Admin</a>
+        </nav>
+        <a href="book.html" class="cta-button">STOL BRON QILISH</a>
+    </header>
+
+    <br><br><br>
+
+    <!--Booking-->
+    <section class="section-book" id="reservation">
+        <h2 class="section-title">VIP BRON QILISH</h2>
+        <div class="reservation-form">
+            <form id="bookingForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Ismingiz *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefon *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Sana *</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Vaqt *</label>
+                        <select id="time" required>
+                            <option value="">Tanlang</option>
+                            <option>18:00</option>
+                            <option>19:00</option>
+                            <option>20:00</option>
+                            <option>21:00</option>
+                            <option>22:00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Mehmonlar soni *</label>
+                        <select id="guests" required>
+                            <option value="">Tanlang</option>
+                            <option>2</option>
+                            <option>4</option>
+                            <option>6</option>
+                            <option>8+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="occasion">Karporativ *</label>
+                        <select id="occasion">
+                            <option value="">Oddiy kechki ovqat</option>
+                            <option>Tug'ilgan kun</option>
+                            <option>Yillik marosim</option>
+                            <option>Taklif</option>
+                            <option>Biznes uchrashuv</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="special">Maxsus so'rovlar (ixtiyoriy)</label>
+                    <textarea id="special" placeholder="Dietary requirements, allergies, special celebrations..."></textarea>
+                </div>
+                <button type="submit" class="cta-button" style="width: 100%; margin-top: 20px;">BRON QILISHNI TASDIQLASH</button>
+            </form>
+        </div>
+    </section>
+
+    <!--Aloqa qismi-->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>LUXE DINING</h3>
+                <p>Premium fine dining experience. Mukammallik sari yo'l.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Aloqa</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Tashkent City, Premium District</p>
+                <p><i class="fas fa-phone"></i> +998 78 123 45 67</p>
+                <p><i class="fas fa-envelope"></i> reservations@luxedining.uz</p>
+                <p><i class="fas fa-clock"></i> 18:00 - 23:00 (Har kuni)</p>
+            </div>
+            <div class="footer-column">
+                <h3>Tez havolalar</h3>
+                <a href="index.html">Bosh sahifa</a>
+                <a href="menu.html">Menyu</a>
+                <a href="book.html">Bron qilish</a>
+                <a href="admin-login.html">Admin Panel</a>
+                <a href="#contact">Kontakt</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 LUXE DINING. Barcha huquqlar himoyalangan. | Premium Dining Experience</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sana cheklovlari
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('date');
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            
+            const maxDate = new Date(today);
+            maxDate.setDate(today.getDate() + 40);
+            
+            // Formatlash funksiyasi
+            const formatDate = (date) => {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            };
+            
+            // Sana cheklovlarini o'rnatish
+            dateInput.min = formatDate(tomorrow);
+            dateInput.max = formatDate(maxDate);
+            dateInput.value = formatDate(tomorrow); // Ertangi sana default
+            
+            // Telefon raqamini formatlash
+            const phoneInput = document.getElementById('phone');
+            phoneInput.value = '+998';
+            
+            phoneInput.addEventListener('input', function(e) {
+                let value = this.value.replace(/[^\d+]/g, '');
+                
+                if (!value.startsWith('+998')) {
+                    value = '+998' + value.replace(/[^\d]/g, '');
+                }
+                
+                if (value.startsWith('+998')) {
+                    const numbers = value.substring(4);
+                    if (numbers.length > 9) {
+                        value = '+998' + numbers.substring(0, 9);
+                    }
+                }
+                
+                this.value = value;
+            });
+            
+            // Formani yuborish
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validatsiya
+                const phoneValue = phoneInput.value;
+                if (!phoneValue.startsWith('+998') || phoneValue.length !== 13) {
+                    alert('Iltimos, 9 ta raqamdan iborat telefon raqamini kiriting (+998XXXXXXXXX)');
+                    phoneInput.focus();
+                    return;
+                }
+                
+                // Ma'lumotlarni yig'ish
+                const bookingData = {
+                    id: Date.now(),
+                    name: document.getElementById('name').value,
+                    phone: phoneValue,
+                    date: dateInput.value,
+                    time: document.getElementById('time').value,
+                    guests: document.getElementById('guests').value,
+                    occasion: document.getElementById('occasion').value,
+                    special: document.getElementById('special').value || 'Yo\'q',
+                    status: 'pending',
+                    createdAt: new Date().toLocaleString()
+                };
+                
+                // LocalStorage ga saqlash
+                let bookings = JSON.parse(localStorage.getItem('luxeBookings')) || [];
+                bookings.push(bookingData);
+                localStorage.setItem('luxeBookings', JSON.stringify(bookings));
+                
+                // Muvaffaqiyat xabari
+                alert('✅ Bron muvaffaqiyatli yuborildi!\n\nIsm: ' + bookingData.name + 
+                      '\nTelefon: ' + bookingData.phone + 
+                      '\nSana: ' + bookingData.date + 
+                      '\nVaqt: ' + bookingData.time);
+                
+                // Formani tozalash
+                this.reset();
+                
+                // Qayta o'rnatish
+                dateInput.value = formatDate(tomorrow);
+                phoneInput.value = '+998';
+            });
+        });
+    </script>
+</body>
+</html>
